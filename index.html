@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LUXE — Premium Store</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-brand">LUXE</div>
+  <ul class="nav-links">
+    <li><a href="#" class="active" onclick="showPage('home')">Home</a></li>
+    <li><a href="#" onclick="showPage('shop')">Shop</a></li>
+    <li><a href="#" onclick="showPage('about')">About</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search products..." oninput="filterProducts()"/>
+      <span class="search-icon">⌕</span>
+    </div>
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒 Cart <span class="cart-badge" id="cartBadge">0</span>
+    </button>
+    <button class="auth-btn" id="authNavBtn" onclick="showPage('login')">Sign In</button>
+    <div class="user-greeting" id="userGreeting" style="display:none">
+      <span id="greetName"></span>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGES -->
+<main id="main">
+
+  <!-- HOME PAGE -->
+  <section id="home" class="page active">
+    <div class="hero">
+      <div class="hero-content">
+        <span class="hero-tag">New Collection 2025</span>
+        <h1>Crafted for the <em>Bold</em></h1>
+        <p>Discover timeless pieces designed with intention. Premium quality, modern aesthetics.</p>
+        <button class="btn-primary" onclick="showPage('shop')">Shop Now →</button>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-img-wrap">
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80" alt="Hero Product"/>
+          </div>
+          <div class="hero-badge">NEW IN</div>
+        </div>
+        <div class="hero-float hero-float-1">⭐ 4.9 Rating</div>
+        <div class="hero-float hero-float-2">🚚 Free Shipping</div>
+      </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="section-title">Shop by Category</div>
+    <div class="categories">
+      <div class="cat-card" onclick="filterByCategory('watches')">
+        <div class="cat-icon">⌚</div>
+        <div class="cat-name">Watches</div>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('bags')">
+        <div class="cat-icon">👜</div>
+        <div class="cat-name">Bags</div>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('shoes')">
+        <div class="cat-icon">👟</div>
+        <div class="cat-name">Shoes</div>
+      </div>
+      <div class="cat-card" onclick="filterByCategory('accessories')">
+        <div class="cat-icon">💍</div>
+        <div class="cat-name">Accessories</div>
+      </div>
+    </div>
+
+    <!-- FEATURED -->
+    <div class="section-title">Featured Products</div>
+    <div class="product-grid" id="featuredGrid"></div>
+
+    <!-- BANNER -->
+    <div class="promo-banner">
+      <div class="promo-text">
+        <h2>Summer Sale</h2>
+        <p>Up to 40% off on selected items. Limited time only.</p>
+        <button class="btn-light" onclick="showPage('shop')">Explore Deals</button>
+      </div>
+      <div class="promo-deco">SALE</div>
+    </div>
+  </section>
+
+  <!-- SHOP PAGE -->
+  <section id="shop" class="page">
+    <div class="shop-header">
+      <h2>All Products</h2>
+      <div class="shop-filters">
+        <button class="filter-btn active" onclick="filterByCategory('all', this)">All</button>
+        <button class="filter-btn" onclick="filterByCategory('watches', this)">Watches</button>
+        <button class="filter-btn" onclick="filterByCategory('bags', this)">Bags</button>
+        <button class="filter-btn" onclick="filterByCategory('shoes', this)">Shoes</button>
+        <button class="filter-btn" onclick="filterByCategory('accessories', this)">Accessories</button>
+        <select class="sort-select" onchange="sortProducts(this.value)">
+          <option value="default">Sort by</option>
+          <option value="price-low">Price: Low → High</option>
+          <option value="price-high">Price: High → Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+    </div>
+    <div class="product-grid" id="shopGrid"></div>
+  </section>
+
+  <!-- ABOUT PAGE -->
+  <section id="about" class="page">
+    <div class="about-wrap">
+      <div class="about-left">
+        <h2>About LUXE</h2>
+        <p>We believe that great design should be accessible. LUXE was founded in 2018 with a simple mission: bring premium, thoughtfully crafted products to people who care about quality.</p>
+        <p>Every item in our collection is selected with intention — from the materials used to the way it feels in your hands.</p>
+        <div class="about-stats">
+          <div class="stat"><span>12K+</span><small>Happy Customers</small></div>
+          <div class="stat"><span>200+</span><small>Products</small></div>
+          <div class="stat"><span>98%</span><small>Satisfaction</small></div>
+        </div>
+      </div>
+      <div class="about-right">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500&q=80" alt="About LUXE"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGIN PAGE -->
+  <section id="login" class="page">
+    <div class="auth-wrap">
+      <div class="auth-box">
+        <div class="auth-logo">LUXE</div>
+        <h2>Welcome back</h2>
+        <p class="auth-sub">Sign in to your account</p>
+        <div class="auth-error" id="loginError"></div>
+        <div class="auth-field">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="you@example.com"/>
+        </div>
+        <div class="auth-field">
+          <label>Password</label>
+          <input type="password" id="loginPass" placeholder="••••••••"/>
+        </div>
+        <button class="btn-primary w-full" onclick="login()">Sign In →</button>
+        <p class="auth-switch">Don't have an account? <a href="#" onclick="showPage('signup')">Sign up</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNUP PAGE -->
+  <section id="signup" class="page">
+    <div class="auth-wrap">
+      <div class="auth-box">
+        <div class="auth-logo">LUXE</div>
+        <h2>Create account</h2>
+        <p class="auth-sub">Join the LUXE community</p>
+        <div class="auth-error" id="signupError"></div>
+        <div class="auth-field">
+          <label>Name</label>
+          <input type="text" id="signupName" placeholder="Your name"/>
+        </div>
+        <div class="auth-field">
+          <label>Email</label>
+          <input type="email" id="signupEmail" placeholder="you@example.com"/>
+        </div>
+        <div class="auth-field">
+          <label>Password</label>
+          <input type="password" id="signupPass" placeholder="Min. 6 characters"/>
+        </div>
+        <button class="btn-primary w-full" onclick="signup()">Create Account →</button>
+        <p class="auth-switch">Already have an account? <a href="#" onclick="showPage('login')">Sign in</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <button onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">Your cart is empty 🛒</div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">Total: <strong id="cartTotal">$0</strong></div>
+    <button class="btn-primary w-full" onclick="checkout()">Checkout →</button>
+    <button class="btn-ghost w-full" onclick="clearCart()">Clear Cart</button>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()"></div>
+<div class="modal" id="productModal">
+  <button class="modal-close" onclick="closeModal()">✕</button>
+  <div class="modal-body" id="modalBody"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">LUXE</div>
+    <p>© 2025 LUXE Store. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
